@@ -6,6 +6,18 @@ const taskCount = document.getElementById("task-count");
 
 const API_URL = "/api/tasks";
 
+function getUserId(){
+    let userId = localStorage.getItem("taskflow-user-id");
+
+    if(!userId){
+        userId = crypto.randomUUID();
+        localStorage.setItem("taskflow-user-id", userId);
+    }
+    return userId
+}
+
+const USER_ID = getUserId();
+
 async function loadTasks() {
     try {
         const response = await fetch(API_URL);
