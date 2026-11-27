@@ -5,7 +5,6 @@ const taskList = document.getElementById("task-list");
 const taskCount = document.getElementById("task-count");
 
 const API_URL = "/api/tasks";
-
 function getUserId(){
     let userId = localStorage.getItem("taskflow-user-id");
 
@@ -20,7 +19,11 @@ const USER_ID = getUserId();
 
 async function loadTasks() {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+            headers: {
+                "X-User_Id": USER_ID
+            }
+        });
 
         if (!response.ok) {
             throw new Error("Failed to load tasks");
