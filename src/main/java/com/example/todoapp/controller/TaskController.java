@@ -21,28 +21,30 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<Task> getAllTasks(){
-        return taskService.getAllTask();
+    public List<Task> getAllTasks(
+            @RequestHeader("X-User-Id") String ownerId){
+        return taskService.getAllTask(ownerId);
     }
     @GetMapping("/{id}")
-    public Task getTaskById(@PathVariable Long id){
-        return taskService.getTaskById(id)
+    public Task getTaskById(@PathVariable Long id, @RequestHeader("X-User-Id") String ownerId){
+        return taskService.getTaskById(id, ownerId)
                 .orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND,"Task Not Found"));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Task createTask(@Valid @RequestBody Task task){
+    public Task createTask(@Valid @RequestBody Task task, @RequestHeader("X-User-Id") String ownerId){
         task.setId(null);
-        return taskService.createTask(task);
+        return taskService.createTask(task, ownerId);
     }
 
     @PutMapping("/{id}")
     public Task updateTask(
             @PathVariable Long id,
-            @Valid @RequestBody Task updateTask){
-        Task existingTask = taskService.getTaskById(id)
+            @Valid @RequestBody Task updateTask,
+            @RequestHeader("X-User-Id") String ownerId){
+        Task existingTask = taskService.getTaskById(id, ownerId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Task Not Found"));
 
@@ -50,15 +52,15 @@ public class TaskController {
         existingTask.setDescription(updateTask.getDescription());
         existingTask.setCompleted(updateTask.isCompleted());
 
-        return taskService.createTask(existingTask);
+        return taskService.createTask(existingTask, ownerId);
     }
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteTask(@PathVariable Long id){
-        if(taskService.getTaskById(id).isEmpty()){
+    public void deleteTask(@PathVariable Long id, @RequestHeader("X-User-Id") String ownerId){
+        if(taskService.getTaskById(id, ownerId).isEmpty()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Task Not Found");
         }
-        taskService.deleteTask(id);
+        taskService.deleteTask(id, ownerId);
     }
 
 }

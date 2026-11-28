@@ -21,7 +21,9 @@ public class Task {
     @NotBlank(message = "Title is Required")
     @Size(max = 100, message = "Title must be at most 100 character")
     private String title;
+    private String ownerId;
     @Size(max = 500, message = "Description must be at most 500 character")
+
     private String description;
     private boolean completed;
 
@@ -55,5 +57,13 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public String getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(String ownerId) {
+        this.ownerId = ownerId;
     }
 }
