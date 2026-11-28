@@ -17,9 +17,19 @@ function getUserId(){
 
 const USER_ID = getUserId();
 
+async function apiFetch(url, options = {}) {
+    return fetch(url, {
+        ...options,
+        headers:{
+            ...options.headers,
+            "X-User-Id": USER_ID
+        }
+    })
+}
+
 async function loadTasks() {
     try {
-        const response = await fetch(API_URL, {
+        const response = await apiFetch(API_URL, {
             headers: {
                 "X-User_Id": USER_ID
             }
@@ -74,7 +84,7 @@ function renderTasks(tasks) {
 
         checkbox.addEventListener("change", async () => {
             try {
-                const response = await fetch(`${API_URL}/${task.id}`, {
+                const response = await apiFetch(`${API_URL}/${task.id}`, {
                     method: "PUT",
                     headers: {
                         "Content-Type": "application/json"
@@ -105,7 +115,7 @@ function renderTasks(tasks) {
 
         deleteButton.addEventListener("click", async () => {
             try {
-                const response = await fetch(`${API_URL}/${task.id}`, {
+                const response = await apiFetch(`${API_URL}/${task.id}`, {
                     method: "DELETE"
                 });
 
@@ -141,7 +151,7 @@ taskForm.addEventListener("submit", async event => {
     }
 
     try {
-        const response = await fetch(API_URL, {
+        const response = await apiFetch(API_URL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
