@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,29 +8,54 @@
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/app.js" defer></script>
 </head>
-<body >
+<body>
+
 <header class="header">
     <h1>TaskFlow</h1>
     <p>Make today count.</p>
 </header>
 
 <main class="container">
+
     <section class="task-form-section">
-        <h2>My Tasks</h2>
+        <p class="section-label">GET THINGS DONE</p>
+        <h2>Create a Task</h2>
+        <p class="section-description">
+            What's one thing you want to accomplish today?
+        </p>
 
         <form id="task-form">
-            <input type="text" id="task-title" placeholder="What needs to get done?" maxlength="100" required>
-            <textarea id="task-description" placeholder="Add a description (optional)" maxlength="500"></textarea>
+            <input
+                    type="text"
+                    id="task-title"
+                    placeholder="What needs to get done?"
+                    maxlength="100"
+                    required
+            >
 
-            <button type="submit">Add Task</button>
+            <textarea
+                    id="task-description"
+                    placeholder="Add a description (optional)"
+                    maxlength="500"
+            ></textarea>
+
+            <button type="submit">+ Add Task</button>
         </form>
     </section>
 
     <section class="task-list-section">
-        <h2>Your List</h2>
-        <p id="task-count">Loading tasks...</p>
+        <div class="task-list-heading">
+            <div>
+                <p class="section-label">YOUR WORKSPACE</p>
+                <h2>My Tasks</h2>
+            </div>
+            <p id="task-count">Loading tasks...</p>
+        </div>
+
         <ul id="task-list"></ul>
     </section>
+
 </main>
+
 </body>
 </html>

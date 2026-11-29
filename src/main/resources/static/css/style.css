@@ -190,3 +190,34 @@ button:disabled {
     }
 }
 
+/* ---------- Small dashboard improvements ---------- */
+
+.section-label {
+    margin: 0 0 6px;
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.section-description {
+    margin: -12px 0 18px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.task-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.task-list-heading h2 {
+    margin-bottom: 18px;
+}
+
+.task-list-heading #task-count {
+    margin: 0 0 18px;
+    text-align: right;
+}
