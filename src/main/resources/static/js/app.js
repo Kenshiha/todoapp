@@ -29,11 +29,7 @@ async function apiFetch(url, options = {}) {
 
 async function loadTasks() {
     try {
-        const response = await apiFetch(API_URL, {
-            headers: {
-                "X-User_Id": USER_ID
-            }
-        });
+        const response = await apiFetch(API_URL);
 
         if (!response.ok) {
             throw new Error("Failed to load tasks");
